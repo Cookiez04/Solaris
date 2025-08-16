@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solaris: A Stylized Solar System Experience</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <h1>SOLARIS INITIALIZING</h1>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+    
+    <div id="scene-container"></div>
+    
+    <div class="info-panel" id="infoPanel">
+        <button class="close-btn" onclick="closeInfoPanel()">×</button>
+        <h2 id="planetName">Planet Name</h2>
+        <p id="planetInfo">Planet information will appear here.</p>
+        <p id="planetDistance">Distance from Sun: </p>
+        <p id="planetPeriod">Orbital Period: </p>
+        <p id="planetFact">Did you know: </p>
+        <p id="planetToEarth">Distance to Earth: </p>
+        <p id="seasonInfo" style="display:none;">Season: </p>
+        <p id="moonPhaseInfo" style="display:none;">Moon phase: </p>
+        <div style="margin-top:10px; display:flex; gap:10px;">
+            <button id="landHere" style="background:none; border:1px solid #4fc3f7; color:#4fc3f7; padding:6px 10px; border-radius:8px;">Land here</button>
+            <button id="leaveSurface" style="display:none; background:none; border:1px solid #aaa; color:#aaa; padding:6px 10px; border-radius:8px;">Leave surface</button>
+        </div>
+    </div>
+    
+    <div class="control-panel">
+        <div class="speed-control">
+            <label for="speedControl">Simulation Speed:</label>
+            <input type="range" id="speedControl" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div class="speed-control">
+            <label for="scaleMode">Scale:</label>
+            <select id="scaleMode">
+                <option value="compressed" selected>Compressed</option>
+                <option value="semi">Semi-Realistic</option>
+                <option value="real">Realistic</option>
+            </select>
+        </div>
+        <div class="speed-control">
+            <label>Orbits:</label>
+            <input type="checkbox" id="toggleOrbits" checked>
+        </div>
+        <div class="speed-control">
+            <label>Trails:</label>
+            <input type="checkbox" id="toggleTrails" checked>
+        </div>
+        <div class="speed-control">
+            <label>Constellations:</label>
+            <input type="checkbox" id="toggleConstellations">
+        </div>
+        
+        <div class="speed-control">
+            <button id="viewFree">Free</button>
+            <button id="viewTop">Top</button>
+            <button id="viewSide">Side</button>
+        </div>
+        <div class="speed-control">
+            <button data-years="-10" class="jumpYears">-10y</button>
+            <button data-years="-1" class="jumpYears">-1y</button>
+            <button id="jumpNow">Now</button>
+            <button data-years="1" class="jumpYears">+1y</button>
+            <button data-years="10" class="jumpYears">+10y</button>
+        </div>
+        <div class="speed-control">
+            <button id="openCompare">Compare</button>
+        </div>
+        <div class="speed-control">
+            <label>Night:</label>
+            <input type="checkbox" id="toggleNight">
+        </div>
+        <div class="speed-control">
+            <button id="toggleAR">AR</button>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        Click and drag to look around • Scroll to zoom
+    </div>
+    
+    <div class="music-control" id="musicControl" onclick="toggleMusic()">
+        🎵 Space Ambience: OFF
+    </div>
+    
+    <!-- Comparison Modal -->
+    <div id="compareModal" style="position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); z-index:20;">
+        <div style="background:rgba(0,0,0,0.85); padding:20px; border-radius:12px; width:90%; max-width:800px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <h3>Planet Comparison</h3>
+                <button id="closeCompare" style="background:none; border:1px solid #555; color:#fff; padding:4px 8px; border-radius:6px;">Close</button>
+            </div>
+            <div id="compareContent" style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/solaris.js"></script>
+    <script type="module" src="./js/ui-controls.js"></script>
+
+</body>
+</html>
